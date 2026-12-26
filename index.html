@@ -8,172 +8,136 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
+ margin:0; padding:25px 15px;
  font-family:Arial,sans-serif;
- background:linear-gradient(145deg,#160b35,#32105c,#071b38);
- color:white;
- text-align:center;
- min-height:100vh;
- padding:20px;
+ color:white;text-align:center;
+ background:linear-gradient(145deg,#100b2d,#35105c,#101c46);
 }
-.container{max-width:480px;margin:auto}
-.logo{font-size:65px;margin-top:20px}
-h1{font-size:34px;margin:5px;color:#ffd45e}
-.tagline{color:#ddd;margin-bottom:25px}
+h1{color:#ffd45c;font-size:38px;margin:12px}
+.sub{color:#ddd;font-size:17px}
 .player{
- background:#ffffff12;
- border:1px solid #ffffff35;
- border-radius:22px;
- padding:25px 18px;
- box-shadow:0 8px 30px #0005;
+ max-width:520px;margin:30px auto;padding:28px 18px;
+ border-radius:28px;background:#ffffff12;
+ border:1px solid #ffffff30;
+ box-shadow:0 10px 35px #0005;
 }
 .disc{
- width:145px;height:145px;
- margin:10px auto 20px;
+ width:220px;height:220px;margin:15px auto 25px;
  border-radius:50%;
- background:radial-gradient(circle,#fff 0 8%,#ffcf4a 9% 17%,#29104d 18% 100%);
- border:7px solid #ffffff55;
+ background:repeating-radial-gradient(circle,#17152b 0 5px,#33304c 6px 10px);
+ border:9px solid #d9b95d;
  display:flex;align-items:center;justify-content:center;
- font-size:45px;
+ box-shadow:0 0 25px #ffd45c70;
 }
-#song{font-size:19px;margin:12px}
+.disc span{
+ width:105px;height:105px;border-radius:50%;
+ background:linear-gradient(135deg,#ffd45c,#ff9b35);
+ color:#25133c;font-weight:bold;
+ display:flex;align-items:center;justify-content:center;
+ font-size:22px;padding:8px;
+}
+.playing{animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#songName{font-size:20px;margin:15px}
+audio{width:100%;margin:15px 0}
 button{
- border:0;border-radius:30px;
- padding:13px 20px;
- margin:6px;
- background:#ffd45e;color:#24113d;
- font-size:16px;font-weight:bold;
+ border:0;border-radius:30px;padding:14px 22px;
+ margin:7px;background:#ffd45c;color:#25133c;
+ font-size:17px;font-weight:bold;
 }
-.mainbtn{font-size:22px;padding:15px 28px}
-input[type=range]{width:85%;accent-color:#ffd45e}
-input[type=file]{width:100%;margin:15px 0;color:white}
+button:active{transform:scale(.96)}
 .section{
- background:#ffffff12;border-radius:18px;
- padding:18px;margin-top:18px;text-align:left
+ max-width:520px;margin:22px auto;padding:22px;
+ border-radius:22px;background:#ffffff12;
 }
-.section h3{text-align:center;color:#ffd45e}
-#playlist{padding:0;list-style:none}
-#playlist li{
- padding:12px;border-bottom:1px solid #ffffff25;
- cursor:pointer
-}
-#playlist li.active{color:#ffd45e;font-weight:bold}
-.footer{font-size:13px;color:#ccc;margin:25px}
+h2{color:#ffd45c}
+input{max-width:100%;margin:15px}
+#playlist{text-align:left;line-height:2}
+.item{padding:8px;border-bottom:1px solid #ffffff30}
+.item button{padding:7px 13px;font-size:14px}
 </style>
 </head>
 <body>
-<div class="container">
 
-<div class="logo">📻</div>
-<h1>टिचकी FM</h1>
-<div class="tagline">आपले हक्काचे ऑनलाइन रेडिओ स्टेशन 💐</div>
+<h1>📻 टिचकी FM</h1>
+<div class="sub">आपले हक्काचे ऑनलाइन रेडिओ स्टेशन 🌺</div>
 
 <div class="player">
- <div class="disc">🎵</div>
- <div id="song">गाणे निवडा</div>
+ <div class="disc" id="disc">
+  <span>टिचकी FM</span>
+ </div>
 
- <audio id="audio" controls style="width:100%"></audio>
+ <div id="songName">गाणे निवडा</div>
+ <audio id="audio" controls></audio>
 
  <div>
   <button onclick="previousSong()">⏮ मागे</button>
-  <button class="mainbtn" onclick="togglePlay()">▶️ / ⏸</button>
+  <button onclick="togglePlay()" id="playBtn">▶️ प्ले</button>
   <button onclick="nextSong()">पुढे ⏭</button>
  </div>
-
- <p>🔊 आवाज</p>
- <input type="range" min="0" max="1" step="0.05"
- value="1" onchange="audio.volume=this.value">
 </div>
 
 <div class="section">
- <h3>🎶 आपली गाणी जोडा</h3>
+ <h2>🎵 आपली गाणी जोडा</h2>
  <input type="file" id="files" accept="audio/*" multiple>
- <p style="font-size:13px;color:#ddd">
- मोबाईलमधील MP3 गाणी निवडा.
- </p>
+ <div id="playlist">अजून गाणी निवडलेली नाहीत.</div>
 </div>
 
 <div class="section">
- <h3>📃 गाण्यांची प्लेलिस्ट</h3>
- <ul id="playlist">
-  <li>अजून गाणी निवडलेली नाहीत.</li>
- </ul>
+ <h2>🕒 टिचकी FM कार्यक्रम</h2>
+ <p>10:30 – 11:00 | परिपाठ व प्रार्थना</p>
+ <p>11:00 – 12:00 | समूहगीते</p>
+ <p>12:00 – 1:00 | भाषा पाठ</p>
+ <p>1:00 – 2:00 | शैक्षणिक गीते</p>
+ <p>2:00 – 2:30 | शैक्षणिक बातम्या</p>
+ <p>2:30 – 3:30 | समाजशास्त्र पाठ</p>
+ <p>3:30 – 4:00 | बोधकथा</p>
+ <p>4:00 – 5:00 | M. Mali Mix Songs</p>
 </div>
 
-<div class="section">
- <h3>🕒 टिचकी FM कार्यक्रम</h3>
- <p>10:30 — परिपाठ व प्रार्थना</p>
- <p>11:00 — समूहगीते</p>
- <p>12:00 — पाठ</p>
- <p>1:00 — शैक्षणिक गीते</p>
- <p>2:00 — कविता वाचन</p>
- <p>2:30 — पाठ</p>
- <p>3:30 — बोधकथा</p>
- <p>4:00 — M. Mali Mix Songs</p>
- <p>4:30 — शैक्षणिक बातम्या</p>
-</div>
-
-<div class="footer">
-निर्मिती : कवी काव्यकुंज (मधुकर माळी), सोलापूर
-</div>
-</div>
+<footer>निर्मिती : कवी काव्यकुंज (मधुकर माळी), सोलापूर</footer>
 
 <script>
 const audio=document.getElementById("audio");
 const files=document.getElementById("files");
-const list=document.getElementById("playlist");
-const song=document.getElementById("song");
-let songs=[];
-let current=0;
+const disc=document.getElementById("disc");
+const songName=document.getElementById("songName");
+const playBtn=document.getElementById("playBtn");
+let songs=[],current=0;
 
-files.addEventListener("change",function(){
- songs=Array.from(this.files).map(file=>({
- name:file.name,
- url:URL.createObjectURL(file)
- }));
+files.addEventListener("change",()=>{
+ songs=Array.from(files.files);
  current=0;
  showPlaylist();
  if(songs.length) loadSong(0);
 });
 
-function showPlaylist(){
- list.innerHTML="";
- songs.forEach((item,index)=>{
-  const li=document.createElement("li");
-  li.textContent=(index+1)+". "+item.name;
-  li.onclick=()=>loadSong(index);
-  list.appendChild(li);
- });
-}
-
 function loadSong(index){
  if(!songs.length)return;
- current=index;
- audio.src=songs[current].url;
- song.textContent=songs[current].name;
- document.querySelectorAll("#playlist li").forEach((li,i)=>{
-  li.classList.toggle("active",i===current);
- });
- audio.play();
+ current=(index+songs.length)%songs.length;
+ audio.src=URL.createObjectURL(songs[current]);
+ songName.textContent=songs[current].name;
+ showPlaylist();
+ audio.play().then(updatePlay).catch(()=>{});
 }
-
 function togglePlay(){
- if(!audio.src){
-  alert("आधी गाणे निवडा.");
-  return;
- }
- if(audio.paused)audio.play();
- else audio.pause();
+ if(!songs.length){alert("आधी MP3 गाणी निवडा.");return;}
+ if(audio.paused) audio.play(); else audio.pause();
 }
-
-function nextSong(){
- if(songs.length)loadSong((current+1)%songs.length);
+function updatePlay(){
+ playBtn.textContent=audio.paused?"▶️ प्ले":"⏸ पॉज";
+ disc.classList.toggle("playing",!audio.paused);
 }
-
-function previousSong(){
- if(songs.length)loadSong((current-1+songs.length)%songs.length);
+function nextSong(){if(songs.length)loadSong(current+1);}
+function previousSong(){if(songs.length)loadSong(current-1);}
+function showPlaylist(){
+ document.getElementById("playlist").innerHTML=songs.map((s,i)=>
+ `<div class="item">${i+1}. ${s.name}
+ <button onclick="loadSong(${i})">▶ ऐका</button></div>`
+ ).join("");
 }
-
+audio.addEventListener("play",updatePlay);
+audio.addEventListener("pause",updatePlay);
 audio.addEventListener("ended",nextSong);
 </script>
 </body>
