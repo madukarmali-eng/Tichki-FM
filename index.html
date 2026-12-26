@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>टिचकी FM</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#160b35,#32105c,#071b38);
+ color:white;
+ text-align:center;
+ min-height:100vh;
+ padding:20px;
+}
+.container{max-width:480px;margin:auto}
+.logo{font-size:65px;margin-top:20px}
+h1{font-size:34px;margin:5px;color:#ffd45e}
+.tagline{color:#ddd;margin-bottom:25px}
+.player{
+ background:#ffffff12;
+ border:1px solid #ffffff35;
+ border-radius:22px;
+ padding:25px 18px;
+ box-shadow:0 8px 30px #0005;
+}
+.disc{
+ width:145px;height:145px;
+ margin:10px auto 20px;
+ border-radius:50%;
+ background:radial-gradient(circle,#fff 0 8%,#ffcf4a 9% 17%,#29104d 18% 100%);
+ border:7px solid #ffffff55;
+ display:flex;align-items:center;justify-content:center;
+ font-size:45px;
+}
+#song{font-size:19px;margin:12px}
+button{
+ border:0;border-radius:30px;
+ padding:13px 20px;
+ margin:6px;
+ background:#ffd45e;color:#24113d;
+ font-size:16px;font-weight:bold;
+}
+.mainbtn{font-size:22px;padding:15px 28px}
+input[type=range]{width:85%;accent-color:#ffd45e}
+input[type=file]{width:100%;margin:15px 0;color:white}
+.section{
+ background:#ffffff12;border-radius:18px;
+ padding:18px;margin-top:18px;text-align:left
+}
+.section h3{text-align:center;color:#ffd45e}
+#playlist{padding:0;list-style:none}
+#playlist li{
+ padding:12px;border-bottom:1px solid #ffffff25;
+ cursor:pointer
+}
+#playlist li.active{color:#ffd45e;font-weight:bold}
+.footer{font-size:13px;color:#ccc;margin:25px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="logo">📻</div>
+<h1>टिचकी FM</h1>
+<div class="tagline">आपले हक्काचे ऑनलाइन रेडिओ स्टेशन 💐</div>
+
+<div class="player">
+ <div class="disc">🎵</div>
+ <div id="song">गाणे निवडा</div>
+
+ <audio id="audio" controls style="width:100%"></audio>
+
+ <div>
+  <button onclick="previousSong()">⏮ मागे</button>
+  <button class="mainbtn" onclick="togglePlay()">▶️ / ⏸</button>
+  <button onclick="nextSong()">पुढे ⏭</button>
+ </div>
+
+ <p>🔊 आवाज</p>
+ <input type="range" min="0" max="1" step="0.05"
+ value="1" onchange="audio.volume=this.value">
+</div>
+
+<div class="section">
+ <h3>🎶 आपली गाणी जोडा</h3>
+ <input type="file" id="files" accept="audio/*" multiple>
+ <p style="font-size:13px;color:#ddd">
+ मोबाईलमधील MP3 गाणी निवडा.
+ </p>
+</div>
+
+<div class="section">
+ <h3>📃 गाण्यांची प्लेलिस्ट</h3>
+ <ul id="playlist">
+  <li>अजून गाणी निवडलेली नाहीत.</li>
+ </ul>
+</div>
+
+<div class="section">
+ <h3>🕒 टिचकी FM कार्यक्रम</h3>
+ <p>10:30 — परिपाठ व प्रार्थना</p>
+ <p>11:00 — समूहगीते</p>
+ <p>12:00 — पाठ</p>
+ <p>1:00 — शैक्षणिक गीते</p>
+ <p>2:00 — कविता वाचन</p>
+ <p>2:30 — पाठ</p>
+ <p>3:30 — बोधकथा</p>
+ <p>4:00 — M. Mali Mix Songs</p>
+ <p>4:30 — शैक्षणिक बातम्या</p>
+</div>
+
+<div class="footer">
+निर्मिती : कवी काव्यकुंज (मधुकर माळी), सोलापूर
+</div>
+</div>
+
+<script>
+const audio=document.getElementById("audio");
+const files=document.getElementById("files");
+const list=document.getElementById("playlist");
+const song=document.getElementById("song");
+let songs=[];
+let current=0;
+
+files.addEventListener("change",function(){
+ songs=Array.from(this.files).map(file=>({
+ name:file.name,
+ url:URL.createObjectURL(file)
+ }));
+ current=0;
+ showPlaylist();
+ if(songs.length) loadSong(0);
+});
+
+function showPlaylist(){
+ list.innerHTML="";
+ songs.forEach((item,index)=>{
+  const li=document.createElement("li");
+  li.textContent=(index+1)+". "+item.name;
+  li.onclick=()=>loadSong(index);
+  list.appendChild(li);
+ });
+}
+
+function loadSong(index){
+ if(!songs.length)return;
+ current=index;
+ audio.src=songs[current].url;
+ song.textContent=songs[current].name;
+ document.querySelectorAll("#playlist li").forEach((li,i)=>{
+  li.classList.toggle("active",i===current);
+ });
+ audio.play();
+}
+
+function togglePlay(){
+ if(!audio.src){
+  alert("आधी गाणे निवडा.");
+  return;
+ }
+ if(audio.paused)audio.play();
+ else audio.pause();
+}
+
+function nextSong(){
+ if(songs.length)loadSong((current+1)%songs.length);
+}
+
+function previousSong(){
+ if(songs.length)loadSong((current-1+songs.length)%songs.length);
+}
+
+audio.addEventListener("ended",nextSong);
+</script>
+</body>
+</html>
