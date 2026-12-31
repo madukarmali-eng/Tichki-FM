@@ -40,7 +40,11 @@ button{
   cursor:pointer;
 }
 button:hover{opacity:.85}
-.navbtn{background:#e0a000;color:#111;font-weight:bold}
+.navbtn{
+  background:#e0a000;
+  color:#111;
+  font-weight:bold;
+}
 .container{
   max-width:850px;
   margin:18px auto;
@@ -74,7 +78,10 @@ audio{width:100%;margin:12px 0}
   padding:65px 15px;
 }
 #welcome h1{color:#b00000}
-.status{font-weight:bold;color:#087b42}
+.status{
+  font-weight:bold;
+  color:#087b42;
+}
 footer{
   text-align:center;
   padding:18px;
@@ -86,6 +93,7 @@ footer{
 
 <body>
 
+<!-- WELCOME PAGE -->
 <div id="welcome">
   <h1>🎵 TICHKI WORLD STUDIO</h1>
   <h2>Welcome to Tichaki MP3</h2>
@@ -93,6 +101,7 @@ footer{
   <button onclick="enterStudio()">ENTER STUDIO</button>
 </div>
 
+<!-- MAIN STUDIO -->
 <div id="studioContent">
 
 <header>
@@ -101,13 +110,18 @@ footer{
 </header>
 
 <nav>
-  <button class="navbtn" onclick="showPage('mp3Page')">🎵 टिचकी MP3</button>
-  <button class="navbtn" onclick="showPage('aiPage')">🎤 AI Singing Studio</button>
+  <button class="navbtn" onclick="showPage('mp3Page')">
+    🎵 टिचकी MP3
+  </button>
+
+  <button class="navbtn" onclick="showPage('aiPage')">
+    🎤 AI Singing Studio
+  </button>
 </nav>
 
 <div class="container">
 
-<!-- MP3 PLAYER PAGE -->
+<!-- MP3 PLAYER -->
 <div id="mp3Page">
 
   <div class="card">
@@ -117,36 +131,53 @@ footer{
 
     <audio id="mp3Audio" controls preload="metadata"></audio>
 
-    <p id="mp3Status" class="status">MP3 प्ले करण्यासाठी फाईल निवडा.</p>
+    <p id="mp3Status" class="status">
+      MP3 प्ले करण्यासाठी फाईल निवडा.
+    </p>
 
-    <input type="file" id="mp3File" accept=".mp3,audio/mpeg">
+    <input
+      type="file"
+      id="mp3File"
+      accept=".mp3,audio/mpeg">
 
     <button onclick="playSelectedMP3()">▶️ प्ले करा</button>
     <button onclick="pauseMP3()">⏸️ थांबवा</button>
   </div>
 
+  <!-- MP3 STORAGE -->
   <div class="card">
     <h2>💾 MP3 Storage</h2>
 
     <p>तुमची MP3 फाईल Storage मध्ये सेव्ह करा.</p>
 
-    <button onclick="saveMP3()">💾 Storage मध्ये जतन करा</button>
-    <button onclick="loadSavedMP3()">📂 Storage मधून उघडा</button>
-    <button onclick="deleteMP3()">🗑️ Storage मधून काढा</button>
+    <button onclick="saveMP3()">
+      💾 Storage मध्ये जतन करा
+    </button>
+
+    <button onclick="loadSavedMP3()">
+      📂 Storage मधून उघडा
+    </button>
+
+    <button onclick="deleteMP3()">
+      🗑️ Storage मधून काढा
+    </button>
 
     <p id="storageStatus" class="status"></p>
   </div>
 
 </div>
 
-<!-- AI SINGING STUDIO PAGE -->
+<!-- AI SINGING STUDIO -->
 <div id="aiPage" style="display:none">
 
   <div class="card">
     <h2>🎤 AI Singing Studio</h2>
 
     <label>गीताचे शब्द / Lyrics / Prompt</label>
-    <textarea id="lyrics" placeholder="Enter your song lyrics or prompt here..."></textarea>
+
+    <textarea
+      id="lyrics"
+      placeholder="Enter your song lyrics or prompt here..."></textarea>
 
     <label>Language</label>
     <select id="language">
@@ -173,13 +204,18 @@ footer{
       <option value="Pop">Pop</option>
     </select>
 
-    <button onclick="generateSong()" id="generateBtn">🎵 Generate Song</button>
+    <button onclick="generateSong()" id="generateBtn">
+      🎵 Generate Song
+    </button>
 
     <p id="aiStatus" class="status"></p>
 
     <audio id="aiAudio" controls style="display:none"></audio>
 
-    <a id="downloadLink" style="display:none" download="Tichaki-Song.mp3">
+    <a
+      id="downloadLink"
+      style="display:none"
+      download="Tichaki-Song.mp3">
       <button>⬇️ Download Song</button>
     </a>
   </div>
@@ -236,7 +272,8 @@ function setMP3(file){
   mp3Audio.src=currentObjectURL;
 
   document.getElementById("songName").textContent=file.name;
-  document.getElementById("mp3Status").textContent="MP3 तयार आहे.";
+  document.getElementById("mp3Status").textContent=
+    "MP3 तयार आहे.";
 }
 
 mp3File.addEventListener("change",function(){
@@ -252,7 +289,10 @@ function playSelectedMP3(){
     return;
   }
 
-  mp3Audio.play();
+  mp3Audio.play().catch(function(){
+    document.getElementById("mp3Status").textContent=
+      "MP3 प्ले होऊ शकली नाही.";
+  });
 }
 
 function pauseMP3(){
@@ -388,7 +428,9 @@ async function readResponse(response){
   }
 
   if(!response.ok){
-    throw new Error(data.error || data.message || "API Error");
+    throw new Error(
+      data.error || data.message || "API Error"
+    );
   }
 
   return data;
@@ -406,7 +448,8 @@ async function generateSong(){
   const status=document.getElementById("aiStatus");
 
   btn.disabled=true;
-  status.textContent="गीत तयार होत आहे... कृपया थांबा.";
+  status.textContent=
+    "गीत तयार होत आहे... कृपया थांबा.";
 
   document.getElementById("aiAudio").style.display="none";
   document.getElementById("downloadLink").style.display="none";
@@ -434,7 +477,8 @@ async function generateSong(){
       showSong(audioUrl);
       status.textContent="गीत तयार झाले!";
     }else if(currentSongId){
-      status.textContent="गीत तयार होत आहे. स्थिती तपासत आहे...";
+      status.textContent=
+        "गीत तयार होत आहे. स्थिती तपासत आहे...";
       await checkSongStatus();
     }else{
       throw new Error("Song ID किंवा Audio URL मिळाला नाही.");
@@ -476,10 +520,12 @@ async function checkSongStatus(){
         throw new Error("गीत तयार होऊ शकले नाही.");
       }
 
-      status.textContent="गीत तयार होत आहे... कृपया थांबा.";
+      status.textContent=
+        "गीत तयार होत आहे... कृपया थांबा.";
     }
 
-    status.textContent="वेळ लागतो आहे. पुन्हा प्रयत्न करा.";
+    status.textContent=
+      "वेळ लागतो आहे. पुन्हा प्रयत्न करा.";
 
   }catch(error){
     status.textContent="Error: "+error.message;
