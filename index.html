@@ -101,23 +101,23 @@ footer{
 </header>
 
 <nav>
-  <button class="navbtn" onclick="showPage('fmPage')">🎵 टिचकी FM</button>
+  <button class="navbtn" onclick="showPage('mp3Page')">🎵 टिचकी MP3</button>
   <button class="navbtn" onclick="showPage('aiPage')">🎤 AI Singing Studio</button>
 </nav>
 
 <div class="container">
 
 <!-- MP3 PLAYER PAGE -->
-<div id="fmPage">
+<div id="mp3Page">
 
   <div class="card">
     <h2>🎵 MP3 प्लेअर</h2>
 
     <p id="songName">MP3 निवडा</p>
 
-    <audio id="fmAudio" controls preload="metadata"></audio>
+    <audio id="mp3Audio" controls preload="metadata"></audio>
 
-    <p id="fmStatus" class="status">MP3 प्ले करण्यासाठी फाईल निवडा.</p>
+    <p id="mp3Status" class="status">MP3 प्ले करण्यासाठी फाईल निवडा.</p>
 
     <input type="file" id="mp3File" accept=".mp3,audio/mpeg">
 
@@ -195,6 +195,7 @@ footer{
 </div>
 
 <script>
+
 /* PAGE NAVIGATION */
 
 function enterStudio(){
@@ -203,15 +204,16 @@ function enterStudio(){
 }
 
 function showPage(page){
-  document.getElementById("fmPage").style.display="none";
+  document.getElementById("mp3Page").style.display="none";
   document.getElementById("aiPage").style.display="none";
   document.getElementById(page).style.display="block";
 }
 
 /* MP3 PLAYER */
 
-const fmAudio=document.getElementById("fmAudio");
+const mp3Audio=document.getElementById("mp3Audio");
 const mp3File=document.getElementById("mp3File");
+
 let currentObjectURL=null;
 let selectedFile=null;
 
@@ -219,7 +221,8 @@ function setMP3(file){
   if(!file)return;
 
   if(!file.name.toLowerCase().endsWith(".mp3")){
-    document.getElementById("fmStatus").textContent="कृपया MP3 फाईल निवडा.";
+    document.getElementById("mp3Status").textContent=
+      "कृपया MP3 फाईल निवडा.";
     return;
   }
 
@@ -230,10 +233,10 @@ function setMP3(file){
   }
 
   currentObjectURL=URL.createObjectURL(file);
-  fmAudio.src=currentObjectURL;
+  mp3Audio.src=currentObjectURL;
 
   document.getElementById("songName").textContent=file.name;
-  document.getElementById("fmStatus").textContent="MP3 तयार आहे.";
+  document.getElementById("mp3Status").textContent="MP3 तयार आहे.";
 }
 
 mp3File.addEventListener("change",function(){
@@ -243,18 +246,20 @@ mp3File.addEventListener("change",function(){
 });
 
 function playSelectedMP3(){
-  if(!fmAudio.src){
-    document.getElementById("fmStatus").textContent="आधी MP3 फाईल निवडा.";
+  if(!mp3Audio.src){
+    document.getElementById("mp3Status").textContent=
+      "आधी MP3 फाईल निवडा.";
     return;
   }
-  fmAudio.play();
+
+  mp3Audio.play();
 }
 
 function pauseMP3(){
-  fmAudio.pause();
+  mp3Audio.pause();
 }
 
-/* INDEXED DB STORAGE */
+/* MP3 STORAGE */
 
 let db;
 
@@ -270,6 +275,7 @@ request.onupgradeneeded=function(event){
 
 request.onsuccess=function(event){
   db=event.target.result;
+
   document.getElementById("storageStatus").textContent=
     "MP3 Storage तयार आहे.";
 };
@@ -331,6 +337,7 @@ function loadSavedMP3(){
     });
 
     setMP3(file);
+
     document.getElementById("storageStatus").textContent=
       "Storage मधून MP3 उघडली.";
   };
@@ -343,9 +350,9 @@ function deleteMP3(){
   transaction.objectStore("mp3").delete("current");
 
   transaction.oncomplete=function(){
-    fmAudio.pause();
-    fmAudio.removeAttribute("src");
-    fmAudio.load();
+    mp3Audio.pause();
+    mp3Audio.removeAttribute("src");
+    mp3Audio.load();
 
     if(currentObjectURL){
       URL.revokeObjectURL(currentObjectURL);
@@ -354,7 +361,9 @@ function deleteMP3(){
 
     selectedFile=null;
     mp3File.value="";
+
     document.getElementById("songName").textContent="MP3 निवडा";
+    document.getElementById("mp3Status").textContent="";
     document.getElementById("storageStatus").textContent=
       "Storage मधून MP3 काढली.";
   };
@@ -371,6 +380,7 @@ async function readResponse(response){
   const text=await response.text();
 
   let data;
+
   try{
     data=JSON.parse(text);
   }catch(e){
@@ -470,6 +480,7 @@ async function checkSongStatus(){
     }
 
     status.textContent="वेळ लागतो आहे. पुन्हा प्रयत्न करा.";
+
   }catch(error){
     status.textContent="Error: "+error.message;
   }
@@ -485,6 +496,7 @@ function showSong(url){
   link.href=url;
   link.style.display="inline-block";
 }
+
 </script>
 
 </body>
