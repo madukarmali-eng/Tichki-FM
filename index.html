@@ -13,6 +13,7 @@ nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:14px}.ta
 main{width:min(960px,94%);margin:12px auto 45px}.page{display:none}.page.active{display:block}.card{background:linear-gradient(145deg,rgba(28,40,76,.96),rgba(17,26,52,.96));border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 18px 45px #0003}.section-title{font-size:21px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
 .player{text-align:center}.disc-wrap{width:190px;height:190px;margin:12px auto 18px;border-radius:50%;padding:10px;background:linear-gradient(135deg,#424b68,#090d19);box-shadow:0 14px 35px #0008}.disc{height:100%;width:100%;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#171923 0 5px,#303443 6px 7px,#10131b 8px 12px);border:3px solid #51596e}.disc.spin{animation:spin 3s linear infinite}.disc-center{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#00d4b4,#7c5cff);border:5px solid #1b2030;display:grid;place-items:center;font-size:17px}@keyframes spin{to{transform:rotate(360deg)}}
 #nowTitle{font-size:19px;font-weight:800;margin:8px 0 3px}#nowArtist{font-size:13px;color:var(--muted)}.controls{display:flex;justify-content:center;align-items:center;gap:14px;margin:18px 0}.ctrl{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:#25345d;color:white;font-size:19px;cursor:pointer}.ctrl.main{width:64px;height:64px;font-size:25px;background:linear-gradient(135deg,var(--accent),#476dff);border:0;box-shadow:0 8px 24px #6655ff55}button:active{transform:scale(.97)}audio{width:100%;height:38px;margin-top:8px;accent-color:var(--accent2)}
+.drive-player{width:100%;height:86px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:10px}.drive-note{font-size:12px;color:var(--muted);margin-top:8px}
 .song-list{display:grid;gap:9px}.song{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:14px;padding:11px 12px}.song.current{border-color:var(--accent2);background:rgba(0,212,180,.09)}.song-no{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:#29365e;display:grid;place-items:center;font-weight:800;color:#cdd5ff}.song-name{flex:1;min-width:0;font-weight:650;font-size:14px}.song small{display:block;color:var(--muted);font-size:11px;font-weight:400}.song button,.song a{border:0;border-radius:20px;background:#354777;color:white;padding:8px 11px;font-weight:700;cursor:pointer;text-decoration:none;font-size:12px}.song a{background:#087f73}
 label{display:block;font-size:13px;color:#dce3ff;margin:13px 0 6px}textarea,select,input{width:100%;border:1px solid var(--line);border-radius:12px;background:#0e1730;color:white;padding:12px;font:inherit;outline:none}textarea{min-height:125px;resize:vertical}select option{background:#111a36}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.primary{border:0;border-radius:12px;background:linear-gradient(100deg,var(--accent),#536bff);color:white;padding:13px 20px;font-weight:800;cursor:pointer;width:100%;margin-top:16px}.secondary{border:1px solid var(--line);border-radius:12px;background:#26365f;color:white;padding:11px 16px;font-weight:700;cursor:pointer}.status{font-size:13px;color:#b8c6ed;margin-top:12px;white-space:pre-wrap}.download{display:inline-block;color:#8df8e5;font-weight:700;margin-top:12px}.hidden{display:none!important}footer{text-align:center;color:#8592b5;font-size:12px;padding:20px}
 @media(max-width:560px){.card{padding:16px}.fields{grid-template-columns:1fr}.song{gap:8px}.song-name{font-size:13px}.song button{padding:8px 10px}.disc-wrap{width:165px;height:165px}}
@@ -40,9 +41,10 @@ label{display:block;font-size:13px;color:#dce3ff;margin:13px 0 6px}textarea,sele
       <button class="ctrl main" id="playBtn" aria-label="Play">▶</button>
       <button class="ctrl" id="nextBtn" aria-label="Next">⏭</button>
     </div>
-    <audio id="mp3Audio" controls preload="none"></audio>
-    <a id="currentDownload" class="download" href="#" target="_blank" rel="noopener">⬇ सध्याचे गाणे डाउनलोड करा</a>
-    <div class="status" id="mp3Status">गाणे निवडून ऐकण्यासाठी Play दाबा.</div>
+    <iframe id="drivePlayer" class="drive-player" title="Google Drive MP3 Player" allow="autoplay" referrerpolicy="no-referrer"></iframe>
+    <a id="currentDownload" class="download" href="#" target="_blank" rel="noopener">⬇ सध्याचे गाणे Drive मध्ये उघडा / डाउनलोड करा</a>
+    <div class="status" id="mp3Status">गाणे निवडा. Google Drive प्लेअरमध्ये Play दाबून ऐका.</div>
+    <p class="drive-note">टीप: आवाज सुरू करण्यासाठी वरील Google Drive प्लेअरमधील Play बटण दाबा.</p>
   </div>
   <div class="card">
     <h2 class="section-title">📀 गाण्यांची यादी (11)</h2>
@@ -84,22 +86,17 @@ const songs = [
   {title:"गाणे 10",id:"1A9fed_xjNy2-_N2I2VrKxEQgcawJUYeM"},
   {title:"गाणे 11",id:"1_TReR2E3lD5QTVFzeGAeGUNjn7NR5HWP"}
 ];
-const audio=document.getElementById('mp3Audio'), disc=document.getElementById('disc'), playBtn=document.getElementById('playBtn');
+const drivePlayer=document.getElementById('drivePlayer'), disc=document.getElementById('disc');
 let current=0;
 function driveUrl(id){return 'https://drive.google.com/uc?export=download&id='+encodeURIComponent(id)}
-function renderSongs(){document.getElementById('songList').innerHTML=songs.map((s,i)=>`<div class="song ${i===current?'current':''}" data-index="${i}"><div class="song-no">${i+1}</div><div class="song-name">${s.title}<small>Tichaki Music Library</small></div><button type="button" data-play="${i}">▶ Play</button><a href="${driveUrl(s.id)}" target="_blank" rel="noopener">⬇ Download</a></div>`).join('')}
-function loadSong(i,autoplay=false){current=(i+songs.length)%songs.length;const s=songs[current];audio.src=driveUrl(s.id);document.getElementById('currentDownload').href=driveUrl(s.id);document.getElementById('nowTitle').textContent=s.title;document.getElementById('nowArtist').textContent='Tichaki Music Library';document.getElementById('mp3Status').textContent='लोड होत आहे: '+s.title;renderSongs();playBtn.textContent='▶';disc.classList.remove('spin');if(autoplay)playSong()}
-async function playSong(){try{if(!audio.src)loadSong(current);await audio.play();playBtn.textContent='❚❚';disc.classList.add('spin');document.getElementById('mp3Status').textContent='आता सुरू आहे: '+songs[current].title}catch(e){disc.classList.remove('spin');playBtn.textContent='▶';document.getElementById('mp3Status').textContent='गाणे सुरू झाले नाही. Drive मध्ये Anyone with the link – Viewer सेटिंग तपासा किंवा पुन्हा Play करा.'}}
-function pauseSong(){audio.pause();playBtn.textContent='▶';disc.classList.remove('spin');document.getElementById('mp3Status').textContent='गाणे थांबवले आहे.'}
-playBtn.addEventListener('click',()=>audio.paused?playSong():pauseSong());
-document.getElementById('prevBtn').addEventListener('click',()=>loadSong(current-1,true));
-document.getElementById('nextBtn').addEventListener('click',()=>loadSong(current+1,true));
-audio.addEventListener('ended',()=>loadSong(current+1,true));
-audio.addEventListener('error',()=>{disc.classList.remove('spin');playBtn.textContent='▶';document.getElementById('mp3Status').textContent='हे गाणे Drive कडून थेट प्ले होत नाही. Download लिंक उघडून तपासा आणि Drive शेअरिंग Anyone with the link – Viewer ठेवा.'});
-audio.addEventListener('pause',()=>{if(!audio.ended){disc.classList.remove('spin');playBtn.textContent='▶'}});
-audio.addEventListener('play',()=>{disc.classList.add('spin');playBtn.textContent='❚❚'});
-document.getElementById('songList').addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b)loadSong(Number(b.dataset.play),true)});
-loadSong(0,false);
+function previewUrl(id){return 'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview'}
+function renderSongs(){document.getElementById('songList').innerHTML=songs.map((s,i)=>`<div class="song ${i===current?'current':''}" data-index="${i}"><div class="song-no">${i+1}</div><div class="song-name">${s.title}<small>Tichaki Music Library</small></div><button type="button" data-play="${i}">▶ उघडा</button><a href="${driveUrl(s.id)}" target="_blank" rel="noopener">⬇ Download</a></div>`).join('')}
+function loadSong(i){current=(i+songs.length)%songs.length;const s=songs[current];drivePlayer.src=previewUrl(s.id);document.getElementById('currentDownload').href=driveUrl(s.id);document.getElementById('nowTitle').textContent=s.title;document.getElementById('nowArtist').textContent='Tichaki Music Library';document.getElementById('mp3Status').textContent='Drive प्लेअरमध्ये Play दाबा: '+s.title;disc.classList.remove('spin');document.getElementById('playBtn').textContent='▶';renderSongs()}
+document.getElementById('playBtn').addEventListener('click',()=>{document.getElementById('mp3Status').textContent='Google Drive प्लेअरच्या आत असलेले Play बटण दाबा. आवाज सुरू झाल्यावर रेकॉर्ड अॅनिमेशनसाठी मुख्य ▶ बटण पुन्हा वापरू नका.';drivePlayer.scrollIntoView({behavior:'smooth',block:'center'});});
+document.getElementById('prevBtn').addEventListener('click',()=>loadSong(current-1));
+document.getElementById('nextBtn').addEventListener('click',()=>loadSong(current+1));
+document.getElementById('songList').addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b)loadSong(Number(b.dataset.play))});
+loadSong(0);
 document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.page).classList.add('active')}));
 
 // Existing AI Singing Studio Cloudflare Worker API integration
