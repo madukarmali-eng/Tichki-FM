@@ -1,124 +1,39 @@
 <!DOCTYPE html>
 <html lang="mr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10152d">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="theme-color" content="#eef2f8">
 <title>TICHKI WORLD STUDIO</title>
 <style>
-:root{--bg:#0b1022;--panel:#151d39;--panel2:#1d294b;--text:#f7f8ff;--muted:#aeb9d7;--accent:#7c5cff;--accent2:#00d4b4;--line:rgba(255,255,255,.12)}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#283568 0,transparent 35%),linear-gradient(145deg,#080d1d,#111a36 55%,#090e20);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;min-height:100vh}
-header{padding:24px 16px 18px;text-align:center;background:linear-gradient(120deg,rgba(124,92,255,.22),rgba(0,212,180,.10));border-bottom:1px solid var(--line)}.logo{width:68px;height:68px;border-radius:22px;margin:0 auto 10px;display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 10px 35px #0007}h1{font-size:clamp(23px,5vw,34px);margin:5px 0;letter-spacing:1px}header p{margin:5px 0;color:var(--muted);font-size:13px;letter-spacing:1.4px}
-nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:14px}.tab{border:1px solid var(--line);background:#182344;color:white;border-radius:30px;padding:11px 18px;font-weight:700;cursor:pointer}.tab.active{background:linear-gradient(100deg,var(--accent),#536bff);border-color:transparent}
-main{width:min(960px,94%);margin:12px auto 45px}.page{display:none}.page.active{display:block}.card{background:linear-gradient(145deg,rgba(28,40,76,.96),rgba(17,26,52,.96));border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 18px 45px #0003}.section-title{font-size:21px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
-.player{text-align:center}.disc-wrap{width:190px;height:190px;margin:12px auto 18px;border-radius:50%;padding:10px;background:linear-gradient(135deg,#424b68,#090d19);box-shadow:0 14px 35px #0008}.disc{height:100%;width:100%;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#171923 0 5px,#303443 6px 7px,#10131b 8px 12px);border:3px solid #51596e}.disc.spin{animation:spin 3s linear infinite}.disc-center{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#00d4b4,#7c5cff);border:5px solid #1b2030;display:grid;place-items:center;font-size:17px}@keyframes spin{to{transform:rotate(360deg)}}
-#nowTitle{font-size:19px;font-weight:800;margin:8px 0 3px}#nowArtist{font-size:13px;color:var(--muted)}.controls{display:flex;justify-content:center;align-items:center;gap:14px;margin:18px 0}.ctrl{width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:#25345d;color:white;font-size:19px;cursor:pointer}.ctrl.main{width:64px;height:64px;font-size:25px;background:linear-gradient(135deg,var(--accent),#476dff);border:0;box-shadow:0 8px 24px #6655ff55}button:active{transform:scale(.97)}audio{width:100%;height:38px;margin-top:8px;accent-color:var(--accent2)}
-.drive-player{width:100%;height:86px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:10px}.drive-note{font-size:12px;color:var(--muted);margin-top:8px}
-.song-list{display:grid;gap:9px}.song{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:14px;padding:11px 12px}.song.current{border-color:var(--accent2);background:rgba(0,212,180,.09)}.song-no{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:#29365e;display:grid;place-items:center;font-weight:800;color:#cdd5ff}.song-name{flex:1;min-width:0;font-weight:650;font-size:14px}.song small{display:block;color:var(--muted);font-size:11px;font-weight:400}.song button,.song a{border:0;border-radius:20px;background:#354777;color:white;padding:8px 11px;font-weight:700;cursor:pointer;text-decoration:none;font-size:12px}.song a{background:#087f73}
-label{display:block;font-size:13px;color:#dce3ff;margin:13px 0 6px}textarea,select,input{width:100%;border:1px solid var(--line);border-radius:12px;background:#0e1730;color:white;padding:12px;font:inherit;outline:none}textarea{min-height:125px;resize:vertical}select option{background:#111a36}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.primary{border:0;border-radius:12px;background:linear-gradient(100deg,var(--accent),#536bff);color:white;padding:13px 20px;font-weight:800;cursor:pointer;width:100%;margin-top:16px}.secondary{border:1px solid var(--line);border-radius:12px;background:#26365f;color:white;padding:11px 16px;font-weight:700;cursor:pointer}.status{font-size:13px;color:#b8c6ed;margin-top:12px;white-space:pre-wrap}.download{display:inline-block;color:#8df8e5;font-weight:700;margin-top:12px}.hidden{display:none!important}footer{text-align:center;color:#8592b5;font-size:12px;padding:20px}
-@media(max-width:560px){.card{padding:16px}.fields{grid-template-columns:1fr}.song{gap:8px}.song-name{font-size:13px}.song button{padding:8px 10px}.disc-wrap{width:165px;height:165px}}
-</style>
-</head>
-<body>
-<header>
-  <div class="logo">🎧</div>
-  <h1>TICHKI WORLD STUDIO</h1>
-  <p>MP3 MUSIC • AI SINGING STUDIO</p>
-</header>
-<nav>
-  <button class="tab active" data-page="mp3Page">🎵 टिचकी MP3</button>
-  <button class="tab" data-page="aiPage">🎤 AI Singing Studio</button>
-</nav>
-<main>
-<section id="mp3Page" class="page active">
-  <div class="card player">
-    <h2 class="section-title">🎶 टिचकी MP3 म्युझिक प्लेअर</h2>
-    <p class="sub">तुमची आवडती गाणी ऐका</p>
-    <div class="disc-wrap"><div class="disc" id="disc"><div class="disc-center">🎵</div></div></div>
-    <div id="nowTitle">गाणे 1</div><div id="nowArtist">Tichaki Music Library</div>
-    <div class="controls">
-      <button class="ctrl" id="prevBtn" aria-label="Previous">⏮</button>
-      <button class="ctrl main" id="playBtn" aria-label="Play">▶</button>
-      <button class="ctrl" id="nextBtn" aria-label="Next">⏭</button>
-    </div>
-    <iframe id="drivePlayer" class="drive-player" title="Google Drive MP3 Player" allow="autoplay" referrerpolicy="no-referrer"></iframe>
-    <a id="currentDownload" class="download" href="#" target="_blank" rel="noopener">⬇ सध्याचे गाणे Drive मध्ये उघडा / डाउनलोड करा</a>
-    <div class="status" id="mp3Status">गाणे निवडा. Google Drive प्लेअरमध्ये Play दाबून ऐका.</div>
-    <p class="drive-note">टीप: आवाज सुरू करण्यासाठी वरील Google Drive प्लेअरमधील Play बटण दाबा.</p>
-  </div>
-  <div class="card">
-    <h2 class="section-title">📀 गाण्यांची यादी (11)</h2>
-    <p class="sub">गाण्यावर Play दाबून थेट ऐका. गाणे संपल्यावर पुढील गाणे सुरू होईल.</p>
-    <div class="song-list" id="songList"></div>
-  </div>
-</section>
-<section id="aiPage" class="page">
-  <div class="card">
-    <h2 class="section-title">🎤 AI Singing Studio</h2>
-    <p class="sub">तुमचे गीत लिहा आणि AI च्या मदतीने गाणे तयार करा.</p>
-    <label for="lyrics">गीत / Lyrics</label>
-    <textarea id="lyrics" placeholder="येथे तुमचे गीत लिहा..."></textarea>
-    <div class="fields">
-      <div><label for="language">Language</label><select id="language"><option value="Marathi">Marathi</option><option value="Hindi">Hindi</option><option value="English">English</option></select></div>
-      <div><label for="voice">Voice</label><select id="voice"><option value="Female">Female</option><option value="Male">Male</option><option value="Duet">Duet</option></select></div>
-      <div><label for="style">Music Style</label><select id="style"><option>Melody</option><option>Sad</option><option>Romantic</option><option>Devotional</option><option>Folk</option><option>Classical</option><option>Pop</option></select></div>
-    </div>
-    <button class="primary" id="generateBtn">✨ Generate AI Song</button>
-    <div class="status" id="aiStatus">गीत लिहून Generate AI Song दाबा.</div>
-    <audio id="aiAudio" class="hidden" controls></audio>
-    <a id="aiDownload" class="download hidden" download="Tichaki-AI-Song.mp3">⬇ Download AI Song</a>
-  </div>
-</section>
-</main>
-<footer>© TICHKI WORLD STUDIO • Created for learning and music</footer>
+:root{--bg:#eef2f8;--ink:#24252a;--red:#a40000;--green:#087d49;--line:#d7dce3;--card:#fff;--muted:#626b75}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif;min-height:100vh}.welcome{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 22px}.brand{font-size:clamp(38px,10vw,58px);line-height:1.35;letter-spacing:2px;color:var(--red);font-weight:400}.brand .note{color:#557078;font-size:.95em}.welcome h2{font-size:clamp(28px,7vw,42px);line-height:1.4;color:var(--green);font-weight:400;margin:34px 0 14px}.welcome .tagline{border-top:2px solid var(--line);padding-top:34px;margin:0 0 38px;font-family:Georgia,serif;font-size:clamp(20px,5vw,27px)}button{cursor:pointer;font:inherit}.enter,.primary{border:0;border-radius:13px;background:#087d49;color:white;padding:17px 28px;font-size:22px;box-shadow:0 5px 12px #0002}.studio{display:none;min-height:100vh}.top{padding:18px 14px;text-align:center;background:#e2e9f2;border-bottom:1px solid var(--line)}.top h1{margin:0;color:var(--red);font-weight:500;letter-spacing:1px}.top p{margin:5px 0 0;color:var(--muted)}nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:13px}.tab{border:1px solid #cbd3dd;background:#fff;color:#27313a;padding:11px 17px;border-radius:25px;font-weight:700}.tab.active{background:var(--green);color:#fff;border-color:var(--green)}main{width:min(760px,94%);margin:8px auto 30px}.page{display:none}.page.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 7px 24px #17243a0c}.section-title{text-align:center;margin:0 0 5px;font-size:21px}.sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 14px}.player{text-align:center}.disc-wrap{width:190px;height:190px;margin:17px auto;border-radius:50%;padding:10px;background:linear-gradient(145deg,#59616c,#10151d);box-shadow:0 12px 28px #0003;display:flex;align-items:center;justify-content:center}.disc{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#15171b 0 4px,#34383e 5px 6px,#101216 7px 10px);border:3px solid #59616c}.disc.spin{animation:rotate 2.7s linear infinite}@keyframes rotate{to{transform:rotate(360deg)}}.disc-center{height:58px;width:58px;flex:none;border-radius:50%;background:radial-gradient(circle,#b80000 0 58%,#6e0000 60% 100%);border:4px solid #080808;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900;letter-spacing:.2px;text-align:center}#nowTitle{font-size:19px;font-weight:700;margin:10px 0 3px}#nowArtist{font-size:13px;color:var(--muted)}.controls{display:flex;justify-content:center;align-items:center;gap:15px;margin:17px 0}.ctrl{width:49px;height:49px;border:0;border-radius:50%;background:#e5ebf2;color:#17232c;font-size:20px;box-shadow:0 2px 6px #0001}.ctrl.main{width:63px;height:63px;background:var(--green);color:white;font-size:25px}.drive-player{width:100%;height:78px;border:1px solid var(--line);border-radius:12px;background:#f7f8fa;margin-top:8px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.song-list{display:grid;gap:8px}.song{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}.song.current{border-color:var(--green);background:#f1faf5}.num{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:#e8edf3;font-weight:700}.song-name{flex:1;text-align:left;font-size:14px;font-weight:600}.song button,.song a{border:0;border-radius:20px;background:#087d49;color:white;padding:8px 11px;text-decoration:none;font-size:12px;font-weight:700}.song a{background:#4b6478}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}label{display:block;text-align:left;margin:12px 0 5px;font-size:13px}textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;color:#222;font:inherit}textarea{min-height:120px}.primary{width:100%;font-size:16px;margin-top:15px}.status{font-size:13px;color:var(--muted);white-space:pre-wrap;margin-top:10px}.hidden{display:none!important}.download{display:inline-block;margin:10px;color:var(--green);font-weight:700}footer{text-align:center;color:#68717b;font-size:12px;padding:18px}@media(max-width:520px){.disc-wrap{width:165px;height:165px}.card{padding:14px}.fields{grid-template-columns:1fr}.song{gap:7px}.song button,.song a{padding:8px 9px}}
+</style></head><body>
+<section class="welcome" id="welcome"><div class="brand"><span class="note">♫</span> टिचकी<br>WORLD<br>STUDIO</div><h2>Welcome to Tichaki<br>MP3</h2><p class="tagline">Music · Creativity · Digital<br>Studio</p><button class="enter" id="enterBtn">ENTER STUDIO</button></section>
+<div class="studio" id="studio"><header class="top"><h1>♫ टिचकी WORLD STUDIO</h1><p>MP3 MUSIC • AI SINGING STUDIO</p></header><nav><button class="tab active" data-page="mp3Page">🎵 टिचकी MP3</button><button class="tab" data-page="aiPage">🎤 AI Singing Studio</button></nav><main>
+<section id="mp3Page" class="page active"><div class="card player"><h2 class="section-title">🎶 टिचकी MP3 Music Player</h2><p class="sub">तुमची आवडती गाणी ऐका</p><div class="disc-wrap"><div class="disc" id="disc"><div class="disc-center">टिचकी</div></div></div><div id="nowTitle">गाणे 1</div><div id="nowArtist">Tichaki Music Library</div><div class="controls"><button class="ctrl" id="prevBtn">⏮</button><button class="ctrl main" id="playBtn">▶</button><button class="ctrl" id="nextBtn">⏭</button></div><iframe id="drivePlayer" class="drive-player" title="Google Drive audio player" allow="autoplay"></iframe><div class="hint">आवाज ऐकण्यासाठी Google Drive प्लेअरमधील ▶ बटण दाबा. वरचे हिरवे बटण रेकॉर्डचे अॅनिमेशन सुरू/बंद करते.</div><a id="currentDownload" class="download" href="#" target="_blank" rel="noopener">⬇ सध्याचे गाणे डाउनलोड / Drive मध्ये उघडा</a><div class="status" id="mp3Status">गाणे निवडा.</div></div><div class="card"><h2 class="section-title">📀 गाण्यांची यादी (14)</h2><p class="sub">गाणे निवडण्यासाठी Play दाबा.</p><div class="song-list" id="songList"></div></div></section>
+<section id="aiPage" class="page"><div class="card"><h2 class="section-title">🎤 AI Singing Studio</h2><p class="sub">तुमचे गीत लिहा आणि AI गाणे तयार करा.</p><label for="lyrics">गीत / Lyrics</label><textarea id="lyrics" placeholder="येथे तुमचे गीत लिहा..."></textarea><div class="fields"><div><label for="language">Language</label><select id="language"><option>Marathi</option><option>Hindi</option><option>English</option></select></div><div><label for="voice">Voice</label><select id="voice"><option>Female</option><option>Male</option><option>Duet</option></select></div><div><label for="style">Music Style</label><select id="style"><option>Melody</option><option>Sad</option><option>Romantic</option><option>Devotional</option><option>Folk</option><option>Classical</option><option>Pop</option></select></div></div><button class="primary" id="generateBtn">✨ Generate AI Song</button><div class="status" id="aiStatus">गीत लिहून Generate AI Song दाबा.</div><audio id="aiAudio" class="hidden" controls></audio><a id="aiDownload" class="download hidden" download="Tichaki-AI-Song.mp3">⬇ Download AI Song</a></div></section></main><footer>© TICHKI WORLD STUDIO</footer></div>
 <script>
-// Google Drive files must be shared as: General access → Anyone with the link → Viewer.
-const songs = [
-  {title:"गाणे 1",id:"1X7-magl6UUGueZA73cFTAi0YxSpIM3_k"},
-  {title:"गाणे 2",id:"1gxmJyI_Mj9lwJLbJO2bYVMSiO3B1QsJX"},
-  {title:"गाणे 3",id:"12Mb5O053D2IY2zoGBjlU5l4Afw0o93vf"},
-  {title:"गाणे 4",id:"1nWRLsqcIvzE9Ip-wnApCxdkoS3UHx_jE"},
-  {title:"गाणे 5",id:"1mvqSResYyxJyxz4Y2XgcSACqO_Twz6Fq"},
-  {title:"गाणे 6",id:"1aylkIetyaJcDlZ2kQzN6gc3zdozc-zcy"},
-  {title:"गाणे 7",id:"1RdzZE1E2sFWxoSzwxKOSbDxxh8m9am5N"},
-  {title:"गाणे 8",id:"1mMLQxDXeo3bEN45PQBU7Gsu52_s24opx"},
-  {title:"गाणे 9",id:"1IDhULcn9aB76WXJ_19ulKyqLHdg0i0Jb"},
-  {title:"गाणे 10",id:"1A9fed_xjNy2-_N2I2VrKxEQgcawJUYeM"},
-  {title:"गाणे 11",id:"1_TReR2E3lD5QTVFzeGAeGUNjn7NR5HWP"}
-];
-const drivePlayer=document.getElementById('drivePlayer'), disc=document.getElementById('disc');
-let current=0;
-function driveUrl(id){return 'https://drive.google.com/uc?export=download&id='+encodeURIComponent(id)}
-function previewUrl(id){return 'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview'}
-function renderSongs(){document.getElementById('songList').innerHTML=songs.map((s,i)=>`<div class="song ${i===current?'current':''}" data-index="${i}"><div class="song-no">${i+1}</div><div class="song-name">${s.title}<small>Tichaki Music Library</small></div><button type="button" data-play="${i}">▶ उघडा</button><a href="${driveUrl(s.id)}" target="_blank" rel="noopener">⬇ Download</a></div>`).join('')}
-function loadSong(i){current=(i+songs.length)%songs.length;const s=songs[current];drivePlayer.src=previewUrl(s.id);document.getElementById('currentDownload').href=driveUrl(s.id);document.getElementById('nowTitle').textContent=s.title;document.getElementById('nowArtist').textContent='Tichaki Music Library';document.getElementById('mp3Status').textContent='Drive प्लेअरमध्ये Play दाबा: '+s.title;disc.classList.remove('spin');document.getElementById('playBtn').textContent='▶';renderSongs()}
-document.getElementById('playBtn').addEventListener('click',()=>{document.getElementById('mp3Status').textContent='Google Drive प्लेअरच्या आत असलेले Play बटण दाबा. आवाज सुरू झाल्यावर रेकॉर्ड अॅनिमेशनसाठी मुख्य ▶ बटण पुन्हा वापरू नका.';drivePlayer.scrollIntoView({behavior:'smooth',block:'center'});});
-document.getElementById('prevBtn').addEventListener('click',()=>loadSong(current-1));
-document.getElementById('nextBtn').addEventListener('click',()=>loadSong(current+1));
-document.getElementById('songList').addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b)loadSong(Number(b.dataset.play))});
-loadSong(0);
-document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.page).classList.add('active')}));
-
-// Existing AI Singing Studio Cloudflare Worker API integration
-const API_BASE='https://ai-singing-mureka-api-2026.madukarmali.workers.dev';
-const aiStatus=document.getElementById('aiStatus'),aiAudio=document.getElementById('aiAudio'),aiDownload=document.getElementById('aiDownload'),generateBtn=document.getElementById('generateBtn');
-const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-function getAudioUrl(data){return data?.audio_url||data?.audioUrl||data?.url||data?.data?.audio_url||data?.data?.audioUrl||data?.data?.url||null}
-function getTaskId(data){return data?.id||data?.task_id||data?.song_id||data?.data?.id||data?.data?.task_id||data?.data?.song_id||null}
-generateBtn.addEventListener('click',async()=>{
- const lyrics=document.getElementById('lyrics').value.trim();if(!lyrics){aiStatus.textContent='कृपया आधी गीत लिहा.';return}
- generateBtn.disabled=true;generateBtn.textContent='⏳ कृपया थांबा...';aiAudio.classList.add('hidden');aiDownload.classList.add('hidden');aiStatus.textContent='AI गाणे तयार करत आहे...';
- try{
-  const payload={lyrics,prompt:lyrics,language:document.getElementById('language').value,voice:document.getElementById('voice').value,style:document.getElementById('style').value};
-  const response=await fetch(API_BASE+'/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-  const data=await response.json();if(!response.ok)throw new Error(data.message||data.error||'Generate request failed');
-  let url=getAudioUrl(data);const taskId=getTaskId(data);
-  if(!url&&taskId){for(let n=0;n<30;n++){aiStatus.textContent=`गाणे तयार होत आहे... ${n+1}/30`;await sleep(5000);const r=await fetch(API_BASE+'/status?id='+encodeURIComponent(taskId));const d=await r.json();if(!r.ok)throw new Error(d.message||d.error||'Status request failed');url=getAudioUrl(d);const state=String(d.status||d.data?.status||'').toLowerCase();if(url)break;if(['failed','error','cancelled'].includes(state))throw new Error(d.message||d.error||'Song generation failed')}}
-  if(!url)throw new Error('API कडून audio URL मिळाला नाही. Worker API response तपासा.');
-  aiAudio.src=url;aiAudio.classList.remove('hidden');aiDownload.href=url;aiDownload.classList.remove('hidden');aiStatus.textContent='गाणे तयार झाले! आता ऐका किंवा डाउनलोड करा.';aiAudio.play().catch(()=>{});
- }catch(err){aiStatus.textContent='त्रुटी: '+err.message+'\nWorker API आणि त्याचा response तपासा.'}
- finally{generateBtn.disabled=false;generateBtn.textContent='✨ Generate AI Song'}
-});
-</script>
-</body>
-</html>
+const songs=[
+{title:'गाणे 1',id:'1X7-magl6UUGueZA73cFTAi0YxSpIM3_k'},
+{title:'गाणे 2',id:'1gxmJyI_Mj9lwJLbJO2bYVMSiO3B1QsJX'},
+{title:'गाणे 3',id:'12Mb5O053D2IY2zoGBjlU5l4Afw0o93vf'},
+{title:'गाणे 4',id:'1nWRLsqcIvzE9Ip-wnApCxdkoS3UHx_jE'},
+{title:'गाणे 5',id:'1mvqSResYyxJyxz4Y2XgcSACqO_Twz6Fq'},
+{title:'गाणे 6',id:'1aylkIetyaJcDlZ2kQzN6gc3zdozc-zcy'},
+{title:'गाणे 7',id:'1RdzZE1E2sFWxoSzwxKOSbDxxh8m9am5N'},
+{title:'गाणे 8',id:'1mMLQxDXeo3bEN45PQBU7Gsu52_s24opx'},
+{title:'गाणे 9',id:'1IDhULcn9aB76WXJ_19ulKyqLHdg0i0Jb'},
+{title:'गाणे 10',id:'1A9fed_xjNy2-_N2I2VrKxEQgcawJUYeM'},
+{title:'गाणे 11',id:'1_TReR2E3lD5QTVFzeGAeGUNjn7NR5HWP'},
+{title:'गाणे 12',id:'1Hh5HgybmEwoYF3imr1Q_ho36Hw-IT8Ox'},
+{title:'गाणे 13',id:'10iml2UQup8hWDimSvmYFIsufgcBmAJHt'},
+{title:'गाणे 14',id:'1AdCSjkoWtnuxTFl5uqmzBq3mslIZBiE1'}];
+const player=document.getElementById('drivePlayer'),disc=document.getElementById('disc');let current=0,spinning=false;
+const preview=id=>'https://drive.google.com/file/d/'+id+'/preview';const download=id=>'https://drive.google.com/uc?export=download&id='+id;
+function render(){document.getElementById('songList').innerHTML=songs.map((s,i)=>`<div class="song ${i===current?'current':''}"><span class="num">${i+1}</span><span class="song-name">${s.title}</span><button data-play="${i}">▶ Play</button><a href="${download(s.id)}" target="_blank" rel="noopener">⬇</a></div>`).join('')}
+function loadSong(i){current=(i+songs.length)%songs.length;let s=songs[current];player.src=preview(s.id);document.getElementById('nowTitle').textContent=s.title;document.getElementById('nowArtist').textContent='Tichaki Music Library';document.getElementById('currentDownload').href=download(s.id);document.getElementById('mp3Status').textContent='निवडले: '+s.title+' — Drive प्लेअरमध्ये ▶ दाबा.';setSpin(false);render()}
+function setSpin(v){spinning=v;disc.classList.toggle('spin',v);document.getElementById('playBtn').textContent=v?'Ⅱ':'▶'}
+document.getElementById('enterBtn').onclick=()=>{document.getElementById('welcome').style.display='none';document.getElementById('studio').style.display='block'};
+document.getElementById('playBtn').onclick=()=>setSpin(!spinning);document.getElementById('prevBtn').onclick=()=>loadSong(current-1);document.getElementById('nextBtn').onclick=()=>loadSong(current+1);document.getElementById('songList').onclick=e=>{let b=e.target.closest('[data-play]');if(b){loadSong(Number(b.dataset.play));setSpin(true)}};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active')});loadSong(0);
+const API_BASE='https://ai-singing-mureka-api-2026.madukarmali.workers.dev';const aiStatus=document.getElementById('aiStatus'),aiAudio=document.getElementById('aiAudio'),aiDownload=document.getElementById('aiDownload'),generateBtn=document.getElementById('generateBtn');const sleep=ms=>new Promise(r=>setTimeout(r,ms));function audioUrl(d){return d?.audio_url||d?.audioUrl||d?.url||d?.data?.audio_url||d?.data?.audioUrl||d?.data?.url||null}function taskId(d){return d?.id||d?.task_id||d?.song_id||d?.data?.id||d?.data?.task_id||d?.data?.song_id||null}
+generateBtn.onclick=async()=>{let lyrics=document.getElementById('lyrics').value.trim();if(!lyrics){aiStatus.textContent='कृपया आधी गीत लिहा.';return}generateBtn.disabled=true;aiStatus.textContent='AI गाणे तयार होत आहे...';aiAudio.classList.add('hidden');aiDownload.classList.add('hidden');try{let r=await fetch(API_BASE+'/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lyrics,prompt:lyrics,language:document.getElementById('language').value,voice:document.getElementById('voice').value,style:document.getElementById('style').value})});let d=await r.json();if(!r.ok)throw Error(d.message||d.error||'Generate failed');let url=audioUrl(d),id=taskId(d);if(!url&&id){for(let n=0;n<30;n++){aiStatus.textContent='गाणे तयार होत आहे... '+(n+1)+'/30';await sleep(5000);let q=await fetch(API_BASE+'/status?id='+encodeURIComponent(id)),z=await q.json();if(!q.ok)throw Error(z.message||z.error||'Status failed');url=audioUrl(z);if(url)break}}if(!url)throw Error('API कडून audio URL मिळाला नाही.');aiAudio.src=url;aiAudio.classList.remove('hidden');aiDownload.href=url;aiDownload.classList.remove('hidden');aiStatus.textContent='गाणे तयार झाले!';aiAudio.play().catch(()=>{})}catch(e){aiStatus.textContent='त्रुटी: '+e.message}finally{generateBtn.disabled=false}};
+</script></body></html>
